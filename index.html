@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Roue Libre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--side:#f2f3f5;--ink:#2e3338;--mut:#5c6670;--line:#e1e3e6;--acc:#5865f2;--or:#fc5200;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#313338;--side:#2b2d31;--ink:#f2f3f5;--mut:#b5bac1;--line:#3f4147;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#313338;--side:#2b2d31;--ink:#f2f3f5;--mut:#b5bac1;--line:#3f4147;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a,button,input{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;padding:32px 20px 96px}
+.wrap.t{padding:0 16px}
+.c{text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pp{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px}
+.ini{display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:800}
+.pp.ini{font-size:46px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px;margin:6px 0 2px}
+.top h1{margin:0}
+.logo{font-size:56px;line-height:1;letter-spacing:-2px;margin-bottom:10px}
+.mut{color:var(--mut);margin:0}
+.strava{display:block;width:100%;background:var(--or);color:#fff;font-weight:700;padding:15px;border-radius:8px;font-size:17px;margin-top:28px;text-align:center;text-decoration:none}
+.stats{display:flex;margin:24px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{flex:1;padding:14px 4px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats b{display:block;font-size:26px;font-weight:800}.stats small{color:var(--mut)}
+.row{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line)}
+.row span:first-child{color:var(--mut)}.row b{font-weight:700}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;background:var(--side);color:var(--ink);font-weight:600;border:0;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.pri{background:var(--acc);color:#fff}
+.gap{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.err{margin:16px 0;padding:14px;border-radius:8px;background:var(--side);border-left:4px solid var(--or)}
+.in{width:100%;padding:12px;border-radius:8px;border:0;background:var(--side);color:inherit}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.av.ini{display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:800}
+.cv{display:flex;gap:12px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;cursor:pointer;min-height:64px}
+.cb{flex:1;min-width:0;display:flex;flex-direction:column}
+.cb small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct{display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--mut);font-size:12px}
+.bd{background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px;font-style:normal;font-weight:700;font-size:12px;min-width:20px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav[hidden]{display:none}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:60px;background:none;border:0;color:var(--mut);font-weight:600;position:relative;cursor:pointer}
+nav button span{font-size:22px;line-height:1}
+nav button.on{color:var(--acc)}
+nav .bd{position:absolute;top:4px;left:calc(50% + 8px)}
+.th{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);z-index:2}
+.ml{display:flex;flex-direction:column;gap:8px;padding:14px 0;min-height:60vh}
+.b{max-width:80%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:var(--side);align-self:flex-start}
+.b.me{align-self:flex-end;background:var(--acc);color:#fff;border-radius:14px 14px 4px 14px}
+.b p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.b small{opacity:.7;font-size:11px}
+.cmp{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;overflow:auto;max-width:480px;margin:0 auto}
+.sheet[hidden]{display:none}
+#res{margin-top:12px}
+</style>
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<nav id="nav" hidden><button data-t="profile"><span>👤</span>Profil</button><button data-t="msgs"><span>💬</span>Messages<i id="bdg" class="bd" hidden></i></button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ERR={denied:"Tu as refusé l’accès sur Strava.",state:"La connexion a expiré ou ne correspond pas à ta demande. Réessaie.",oauth:"Strava a refusé la connexion. Vérifie la configuration de l’application Strava.",expired:"Ta session Strava a expiré. Reconnecte-toi.",server:"Le serveur n’a pas pu joindre Strava. Réessaie dans un instant.",offline:"Impossible de joindre le serveur. Cette page doit être ouverte depuis l’adresse de ton Worker."};
+const S={tab:"profile",me:null,data:null,err:"",conv:[],unread:0,peer:null,msgs:[],last:0,nodb:false};
+async function call(p,body){try{const r=await fetch(p,body?{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{credentials:"same-origin"});let j=null;try{j=await r.json()}catch(x){}return {ok:r.ok,status:r.status,j}}catch(x){return {ok:false,status:0,j:null}}}
+const num=n=>n==null?"–":Number(n).toLocaleString("fr-FR");
+const km=o=>o&&o.distance!=null?Math.round(o.distance/1000).toLocaleString("fr-FR")+" km":"–";
+const hm=ts=>{const d=new Date(ts);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})};
+const ini1=n=>esc(((n||"?")[0]||"?").toUpperCase());
+const av=(n,pic)=>/^https?:\/\//.test(pic||"")?`<img class="av" src="${esc(pic)}" alt="" data-ini="${ini1(n)}" referrerpolicy="no-referrer">`:`<div class="av ini" aria-hidden="true">${ini1(n)}</div>`;
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.dataset.ini){const d=document.createElement("div");d.className=t.classList.contains("pp")?"pp ini":"av ini";d.textContent=t.dataset.ini;t.replaceWith(d)}},true);
+function login(e){$("app").innerHTML=`<div class="c"><h1 class="logo">Roue Libre</h1><p class="mut">Connecte ton compte Strava pour continuer.</p></div>${e?`<div class="err" role="alert">${esc(ERR[e]||"Erreur inconnue.")}</div>`:""}<a class="strava" href="/auth/login">Se connecter avec Strava</a>`}
+function profile(d){const m=d.me,T=d.stats||{},tot=d.stats?["all_ride_totals","all_run_totals","all_swim_totals"].reduce((n,k)=>n+(T[k]?T[k].count:0),0):null;
+const pic=/^https?:\/\//.test(m.profile||"")?`<img class="pp" src="${esc(m.profile)}" alt="Photo de profil" data-ini="${ini1(m.firstname)}" referrerpolicy="no-referrer">`:`<div class="pp ini" aria-hidden="true">${ini1(m.firstname)}</div>`;
+$("app").innerHTML=`<div class="c">${pic}<h1>${esc((m.firstname||"")+" "+(m.lastname||""))}</h1><p class="mut">${esc([m.city,m.country].filter(Boolean).join(", "))}</p></div>
+<div class="stats c"><div><b>${num(m.friend_count)}</b><small>Abonnements</small></div><div><b>${num(m.follower_count)}</b><small>Abonnés</small></div><div><b>${num(tot)}</b><small>Sorties</small></div></div>
+${m.follower_count==null?`<p class="mut c">Les abonnés demandent l’autorisation « profil complet » pendant la connexion.</p>`:""}
+${d.stats?`<div class="row"><span>Vélo, total</span><b>${km(T.all_ride_totals)}</b></div><div class="row"><span>Vélo, cette année</span><b>${km(T.ytd_ride_totals)}</b></div><div class="row"><span>Dénivelé vélo, total</span><b>${T.all_ride_totals?num(Math.round(T.all_ride_totals.elevation_gain))+" m":"–"}</b></div><div class="row"><span>Course à pied, total</span><b>${km(T.all_run_totals)}</b></div>`:""}
+<div class="gap"><a class="btn" href="/">Actualiser</a><a class="btn" href="/auth/logout">Se déconnecter</a></div>`}
+function msgsView(){$("app").innerHTML=`<div class="top"><h1>Messages</h1><button class="btn pri" data-a="new">Nouveau</button></div><div id="cl"></div>
+<div id="sr" class="sheet" hidden><div class="top"><h1>Nouveau message</h1><button class="btn" data-a="close">Fermer</button></div><input id="q" class="in" placeholder="Chercher un membre" aria-label="Chercher un membre" autocomplete="off"><div id="res"></div></div>`;paintConv()}
+function paintConv(){const l=$("cl");if(!l)return;
+if(S.nodb){l.innerHTML='<div class="err" role="alert">La messagerie n’est pas encore activée : lie une base D1 nommée DB à ton Worker.</div>';return}
+l.innerHTML=S.conv.map(c=>`<button class="cv" data-a="open" data-id="${c.peer}" data-name="${esc(c.name||"Membre")}" data-pic="${esc(c.pic||"")}">${av(c.name,c.pic)}<span class="cb"><b>${esc(c.name||"Membre")}</b><small>${c.sender===S.me.id?"Toi : ":""}${esc(c.body)}</small></span><span class="ct">${hm(c.ts)}${c.unread?`<i class="bd">${c.unread}</i>`:""}</span></button>`).join("")||'<p class="mut">Aucune conversation. Appuie sur « Nouveau » pour écrire à un membre.</p>'}
+function threadView(){const P=S.peer,a=$("app");a.className="wrap t";
+a.innerHTML=`<div class="th"><button class="btn" data-a="back" aria-label="Retour">←</button>${av(P.name,P.pic)}<b>${esc(P.name)}</b></div><div id="ml" class="ml" aria-live="polite"></div><p id="er" class="mut c" role="alert"></p><form id="cmp" class="cmp"><input id="mi" class="in" maxlength="2000" placeholder="Écrire un message" autocomplete="off" aria-label="Message"><button class="btn pri">Envoyer</button></form>`;paintMsgs(true)}
+function paintMsgs(force){const l=$("ml");if(!l)return;const near=force||innerHeight+scrollY>=document.body.scrollHeight-120;
+l.innerHTML=S.msgs.length?S.msgs.map(m=>`<div class="b ${m.sender===S.me.id?"me":""}"><p>${esc(m.body)}</p><small>${hm(m.ts)}</small></div>`).join(""):'<p class="mut c">Aucun message. Écris le premier.</p>';
+if(near)scrollTo(0,document.body.scrollHeight)}
+function paintNav(){const n=$("nav");n.hidden=!(S.me&&!S.peer);n.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.tab));const b=$("bdg");b.textContent=S.unread>99?"99+":S.unread;b.hidden=!S.unread}
+function render(){$("app").className="wrap";
+if(!S.me)login(S.err);else if(S.tab==="profile")profile(S.data);else if(S.peer)threadView();else msgsView();
+paintNav()}
+async function loadConv(){const r=await call("/api/conversations");
+if(r.status===503)S.nodb=true;else if(r.ok){S.nodb=false;S.conv=r.j.conversations;S.unread=S.conv.reduce((n,c)=>n+c.unread,0)}
+paintNav();if(S.tab==="msgs"&&!S.peer)paintConv()}
+async function openThread(p){S.tab="msgs";S.peer=p;S.msgs=[];S.last=0;render();
+const r=await call("/api/messages?peer="+p.id+"&after=0");
+if(r.ok){S.msgs=r.j.messages;S.last=S.msgs.reduce((m,x)=>Math.max(m,x.id),0);paintMsgs(true)}loadConv()}
+let tq=0;
+async function search(q){const r=await call("/api/users?q="+encodeURIComponent(q)),b=$("res");if(!b)return;
+if(!r.ok){b.innerHTML=`<p class="mut">${r.status===503?"La messagerie n’est pas activée.":"Recherche impossible."}</p>`;return}
+b.innerHTML=r.j.users.map(u=>`<button class="cv" data-a="open" data-id="${u.id}" data-name="${esc(u.name)}" data-pic="${esc(u.pic||"")}">${av(u.name,u.pic)}<span class="cb"><b>${esc(u.name)}</b></span></button>`).join("")||'<p class="mut">Aucun membre trouvé. Les autres membres apparaissent ici après leur première connexion.</p>'}
+async function tick(){if(document.hidden||!S.me)return;
+if(S.peer){const r=await call("/api/messages?peer="+S.peer.id+"&after="+S.last);
+if(r.ok&&r.j.messages.length){S.msgs.push(...r.j.messages);S.last=S.msgs.reduce((m,x)=>Math.max(m,x.id),0);paintMsgs(false)}}
+loadConv()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-t]");if(!b)return;const D=b.dataset;
+if(D.t){S.tab=D.t;S.peer=null;render();if(D.t==="msgs")loadConv();return}
+if(D.a==="new"){$("sr").hidden=false;$("q").value="";search("");$("q").focus()}
+else if(D.a==="close")$("sr").hidden=true;
+else if(D.a==="open")openThread({id:+D.id,name:D.name,pic:D.pic});
+else if(D.a==="back"){S.peer=null;render();loadConv()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){clearTimeout(tq);const v=e.target.value.trim();tq=setTimeout(()=>search(v),250)}});
+document.addEventListener("submit",async e=>{e.preventDefault();if(e.target.id!=="cmp"||!S.peer)return;
+const i=$("mi"),t=i.value.trim();if(!t)return;i.value="";$("er").textContent="";
+const r=await call("/api/messages",{peer:S.peer.id,body:t});
+if(r.ok){S.msgs.push(r.j.message);S.last=Math.max(S.last,r.j.message.id);paintMsgs(true)}
+else{i.value=t;$("er").textContent="Message non envoyé. Réessaie."}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+async function boot(){const e=new URLSearchParams(location.search).get("e");if(e)history.replaceState(null,"",location.pathname);
+$("app").innerHTML='<p class="mut c">Chargement…</p>';
+const r=await call("/api/me");
+if(r.status===0){S.err="offline";render();return}
+if(r.status===401){S.err=e||(r.j&&r.j.error==="expired"?"expired":"");render();return}
+if(!r.ok){S.err="server";render();return}
+S.data=r.j;S.me={id:r.j.me.id};render();loadConv();setInterval(tick,5000)}
+boot();
+</script>
+</body>
+</html>
