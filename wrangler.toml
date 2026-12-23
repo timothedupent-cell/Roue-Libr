@@ -1,0 +1,8 @@
+name = "roue-libre"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "roue-libre"
+database_id = "ID_DE_TA_BASE_D1"
